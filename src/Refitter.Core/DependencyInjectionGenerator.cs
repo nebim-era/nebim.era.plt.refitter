@@ -122,7 +122,7 @@ internal static class DependencyInjectionGenerator
             code.Append(
                 $$"""
                               var {{clientBuilderName}} = services
-                                  .AddRefitGeneratedClient<{{interfaceName}}>(CreateRefitSettings())
+                                  .AddRefitClient<{{interfaceName}}>(CreateRefitSettings())
                                   {{configureHttpClient}}
                                   {{configurePrimaryMessageHandler}}
                   """);

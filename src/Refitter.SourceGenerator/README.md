@@ -14,6 +14,14 @@ The source generator is distributed as a NuGet package and should be installed t
 dotnet add package Refitter.SourceGenerator
 ```
 
+When `dependencyInjectionSettings` is set, the generated `AddEra{ServiceName}Clients` method registers clients with `AddRefitClient` (Refit 17+), which lives in a separate package. The project that contains the generated code must reference it, otherwise the generated code does not compile:
+
+```xml
+<PackageReference Include="Refit.HttpClientFactory.Reflection" />
+```
+
+`AddRefitGeneratedClient` is not used because it throws `NotSupportedException` for methods Refit cannot generate at compile time, such as `[Multipart]` methods with enum parameters.
+
 ### Usage
 
 This source generator generates code based on any `.refitter` file included to the project as `AdditionalFiles`.
