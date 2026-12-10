@@ -35,8 +35,10 @@ public class DependencyInjectionGeneratorTests
                 "IStoreApi"
             });
 
-        code.Should().Contain("AddRefitGeneratedClient<IPetApi>()");
-        code.Should().Contain("AddRefitGeneratedClient<IStoreApi>()");
+        code.Should().Contain("AddRefitClient<IPetApi>(CreateRefitSettings())");
+        code.Should().Contain("AddRefitClient<IStoreApi>(CreateRefitSettings())");
+        // generated-only registration throws for methods Refit cannot generate (e.g. enum multipart parts)
+        code.Should().NotContain("AddRefitGeneratedClient");
     }
 
     [Fact]
